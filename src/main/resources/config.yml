@@ -1,0 +1,30 @@
+# THE FRONTIER SMP — Phase 0 Configuration (Local-First)
+
+zone:
+  center:
+    world: "world"
+    x: 0.0
+    z: 0.0
+  radii:
+    green: 350.0
+    yellow: 900.0
+    red: 1600.0
+
+storage:
+  dialect: "sqlite"
+
+database:
+  file: "frontier-core.db"
+  pool_size: 4
+
+economy:
+  starting_xu: 500
+  starting_glory: 0
+
+discord:
+  # Placeholder values; overridden automatically by .env or environment variables DISCORD_TOKEN / GUILD_ID.
+  # When token is empty or starts with CHANGE_ME, EmbeddedJdaBot enters [DISCORD-DRY-RUN] mode.
+  token: "CHANGE_ME_IN_ENV"
+  guild_id: "000000000000000000"
+  feed_channel_id: "000000000000000000"
+  daily_summary_time: "23:30"

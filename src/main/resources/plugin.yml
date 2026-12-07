@@ -1,0 +1,21 @@
+name: FrontierCore
+version: '${version}'
+main: com.frontier.core.FrontierPlugin
+api-version: '1.21.4'
+description: The Frontier SMP Core Plugin (Cozy Green Circle x D&D Red Circle)
+authors: [Operator]
+softdepend:
+  - Vault
+  - floodgate
+  - Geyser-Spigot
+  - MythicMobs
+  - voicechat
+commands:
+  frontier:
+    description: Frontier SMP administration and debug commands
+    usage: /frontier debug <seed|item|account|discord>
+    permission: frontier.admin
+permissions:
+  frontier.admin:
+    description: Access to /frontier debug and admin controls
+    default: op

@@ -1,0 +1,215 @@
+{
+  "format_version": "2",
+  "items": {
+    "minecraft:honey_bottle": [
+      {
+        "name": "frontier_brew_barley_ale",
+        "custom_model_data": 1001,
+        "display_name": "brew_barley_ale",
+        "icon": "frontier:item/brew_barley_ale"
+      },
+      {
+        "name": "frontier_brew_hops_ipa",
+        "custom_model_data": 1002,
+        "display_name": "brew_hops_ipa",
+        "icon": "frontier:item/brew_hops_ipa"
+      },
+      {
+        "name": "frontier_brew_dark_stout",
+        "custom_model_data": 1003,
+        "display_name": "brew_dark_stout",
+        "icon": "frontier:item/brew_dark_stout"
+      },
+      {
+        "name": "frontier_tea_green",
+        "custom_model_data": 1004,
+        "display_name": "tea_green",
+        "icon": "frontier:item/tea_green"
+      },
+      {
+        "name": "frontier_tea_black",
+        "custom_model_data": 1005,
+        "display_name": "tea_black",
+        "icon": "frontier:item/tea_black"
+      },
+      {
+        "name": "frontier_tea_oolong",
+        "custom_model_data": 1006,
+        "display_name": "tea_oolong",
+        "icon": "frontier:item/tea_oolong"
+      },
+      {
+        "name": "frontier_tea_lavender",
+        "custom_model_data": 1007,
+        "display_name": "tea_lavender",
+        "icon": "frontier:item/tea_lavender"
+      },
+      {
+        "name": "frontier_tea_hibiscus",
+        "custom_model_data": 1008,
+        "display_name": "tea_hibiscus",
+        "icon": "frontier:item/tea_hibiscus"
+      },
+      {
+        "name": "frontier_coffee_espresso",
+        "custom_model_data": 1009,
+        "display_name": "coffee_espresso",
+        "icon": "frontier:item/coffee_espresso"
+      }
+    ],
+    "minecraft:cooked_beef": [
+      {
+        "name": "frontier_meal_bacon_eggs",
+        "custom_model_data": 1010,
+        "display_name": "meal_bacon_eggs",
+        "icon": "frontier:item/meal_bacon_eggs"
+      },
+      {
+        "name": "frontier_meal_beef_veggies",
+        "custom_model_data": 1013,
+        "display_name": "meal_beef_veggies",
+        "icon": "frontier:item/meal_beef_veggies"
+      },
+      {
+        "name": "frontier_meal_beef_tartare",
+        "custom_model_data": 1014,
+        "display_name": "meal_beef_tartare",
+        "icon": "frontier:item/meal_beef_tartare"
+      }
+    ],
+    "minecraft:cooked_mutton": [
+      {
+        "name": "frontier_meal_lamb_ham",
+        "custom_model_data": 1011,
+        "display_name": "meal_lamb_ham",
+        "icon": "frontier:item/meal_lamb_ham"
+      }
+    ],
+    "minecraft:mushroom_stew": [
+      {
+        "name": "frontier_meal_barley_soup",
+        "custom_model_data": 1012,
+        "display_name": "meal_barley_soup",
+        "icon": "frontier:item/meal_barley_soup"
+      }
+    ],
+    "minecraft:pumpkin_pie": [
+      {
+        "name": "frontier_meal_apple_pie",
+        "custom_model_data": 1015,
+        "display_name": "meal_apple_pie",
+        "icon": "frontier:item/meal_apple_pie"
+      }
+    ],
+    "minecraft:emerald": [
+      {
+        "name": "frontier_gem_ruby",
+        "custom_model_data": 2001,
+        "display_name": "gem_ruby",
+        "icon": "frontier:item/gem_ruby"
+      },
+      {
+        "name": "frontier_gem_topaz",
+        "custom_model_data": 2002,
+        "display_name": "gem_topaz",
+        "icon": "frontier:item/gem_topaz"
+      },
+      {
+        "name": "frontier_gem_peridot",
+        "custom_model_data": 2003,
+        "display_name": "gem_peridot",
+        "icon": "frontier:item/gem_peridot"
+      },
+      {
+        "name": "frontier_gem_jade",
+        "custom_model_data": 2004,
+        "display_name": "gem_jade",
+        "icon": "frontier:item/gem_jade"
+      },
+      {
+        "name": "frontier_gem_aquamarine",
+        "custom_model_data": 2005,
+        "display_name": "gem_aquamarine",
+        "icon": "frontier:item/gem_aquamarine"
+      },
+      {
+        "name": "frontier_gem_citrine",
+        "custom_model_data": 2006,
+        "display_name": "gem_citrine",
+        "icon": "frontier:item/gem_citrine"
+      },
+      {
+        "name": "frontier_gem_sapphire",
+        "custom_model_data": 2007,
+        "display_name": "gem_sapphire",
+        "icon": "frontier:item/gem_sapphire"
+      },
+      {
+        "name": "frontier_gem_ametrine",
+        "custom_model_data": 2008,
+        "display_name": "gem_ametrine",
+        "icon": "frontier:item/gem_ametrine"
+      }
+    ],
+    "minecraft:echo_shard": [
+      {
+        "name": "frontier_escape_stone",
+        "custom_model_data": 3001,
+        "display_name": "escape_stone",
+        "icon": "frontier:item/escape_stone"
+      }
+    ],
+    "minecraft:raw_copper": [
+      {
+        "name": "frontier_relic_t1_common",
+        "custom_model_data": 3002,
+        "display_name": "relic_t1_common",
+        "icon": "frontier:item/relic_t1_common"
+      }
+    ],
+    "minecraft:lapis_lazuli": [
+      {
+        "name": "frontier_relic_t2_uncommon",
+        "custom_model_data": 3003,
+        "display_name": "relic_t2_uncommon",
+        "icon": "frontier:item/relic_t2_uncommon"
+      }
+    ],
+    "minecraft:amethyst_shard": [
+      {
+        "name": "frontier_relic_t3_rare",
+        "custom_model_data": 3004,
+        "display_name": "relic_t3_rare",
+        "icon": "frontier:item/relic_t3_rare"
+      }
+    ],
+    "minecraft:nether_star": [
+      {
+        "name": "frontier_relic_t4_mythic",
+        "custom_model_data": 3005,
+        "display_name": "relic_t4_mythic",
+        "icon": "frontier:item/relic_t4_mythic"
+      }
+    ],
+    "minecraft:paper": [
+      {
+        "name": "frontier_scroll_recall",
+        "custom_model_data": 3006,
+        "display_name": "scroll_recall",
+        "icon": "frontier:item/scroll_recall"
+      },
+      {
+        "name": "frontier_scroll_revivify",
+        "custom_model_data": 3007,
+        "display_name": "scroll_revivify",
+        "icon": "frontier:item/scroll_revivify"
+      },
+      {
+        "name": "frontier_scroll_smoke_veil",
+        "custom_model_data": 3008,
+        "display_name": "scroll_smoke_veil",
+        "icon": "frontier:item/scroll_smoke_veil"
+      }
+    ]
+  }
+}

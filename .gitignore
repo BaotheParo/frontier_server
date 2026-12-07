@@ -1,0 +1,9 @@
+.gradle/
+build/
+.env
+*.db
+*.db-wal
+*.db-shm
+tools/extractor/output/
+tools/pack-builder/frontier-pack.zip
+!.gitkeep
