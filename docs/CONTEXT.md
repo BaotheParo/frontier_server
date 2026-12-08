@@ -145,3 +145,18 @@ src/main/java/com/frontier/core/
 3. **Bedrock-Safe UI:** All interactive menus must utilize Inventory GUIs with a maximum of 54 slots (ensuring no dependency on mandatory custom font resource packs) or provide support for the Floodgate Form API whenever `FloodgateApi.getInstance().isFloodgatePlayer(uuid)` returns true.
 4. **Soft-Dependency Isolation:** Any class referencing `Simple Voice Chat`, `MythicMobs`, `Floodgate`, or `Vault` must be encapsulated within a dedicated module or adapter. Furthermore, `PluginManager.isPluginEnabled(...)` must be checked prior to registration to ensure the plugin does not crash when tested in an isolated local environment.
 5. **No Stubs / No Hallucinated APIs:** The inclusion of `// TODO` comments or the invocation of non-existent functions (relative to the Paper 1.21.4 API) is forbidden. Every new feature must include at least one debug command—`/frontier debug <subcommand>`—to facilitate rapid testing within 60 seconds.
+
+---
+
+## 10. LOCKED DESIGN & BALANCING CONSTANTS (`M1`–`M3`)
+
+| System | Parameter | Locked Value |
+| :--- | :--- | :--- |
+| **Zones (`zone/`)** | Radii (`d = Math.hypot(x - cx, z - cz)`) | Green `0–350`, Yellow `350–900`, Red `900–1600` (& Nether) |
+| **Death Penalty (`DeathPenalty`)** | Green / Yellow / Red | Green: keep `100%`; Yellow: `-20%` durability + drop Relics; Red: `-40%` durability + drop all Relics & `50%` consumables |
+| **Survival Locks (`VanillaNerfs`)** | Villagers, Teleports, MLG | Rare enchanted books locked on Villagers; `/tp`, `/home`, `/spawn` & long-range Ender Pearls blocked while holding Relic; Water MLG disabled `> 6` blocks in Red Zone |
+| **Traits (`trait/`)** | Pool, Cooldown, Early Reset | `6` traits (*Delver*, *Artisan*, *Field Medic*, *Wayfarer*, *Angler*, *Broker*); `7`-day cooldown; early swap via `Xu` (`AccountService`) |
+| **Extraction (`extraction/`)** | Weight, Escape Stone, Downed, Gacha | Relic speed penalty up to `-30%`, off-hand locked at Tier 4; Escape Stone `3.0s` right-click (damage cancels) -> Green Zone + drops `50%` Relics; Downed `90s`, revive `5s`, final death fires `FrontierFinalDeathEvent` + `Glory`; Refinery Gacha `ItemDisplay` `3s` spin |
+| **Social (`social/`)** | Fishing, Dishes, Wishing Well, Contracts | Dock fishing auto-event `15m` at `>= 3` players; `15` curated dishes (`curated-seed.json`); Wishing Well `30m` buff; `28` Secret Contracts |
+| **Economy & Casino (`economy/`, `casino/`)** | Black Market, Tai Xiu, SafetyNet | Black Market `120s` + `15s` Anti-Snipe (opens `>= 5` players or `21:30`); Tai Xiu `5%` fee split `50%` burned / `50%` Storm Jackpot; `[Chúa Chổm]` `< 500 Xu` -> `2,000 Xu` relief |
+| **Agony & LiveOps (`combat/`, `discord/`)** | Agony Bonuses, Discord Summary, Economy | Natural regen OFF, `+40%` Relic, `+50%` Glory; Discord daily summary `23:30`; Sink/Faucet target `0.75–0.95` |

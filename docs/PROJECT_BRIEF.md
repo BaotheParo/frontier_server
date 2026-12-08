@@ -57,12 +57,47 @@
 
 | Milestone | Scope & Deliverables | Exit Gate |
 | :--- | :--- | :--- |
-| **M0** | **Foundation, Data Pipeline & DAO Architecture:** `PROJECT_BRIEF.md`, aligned `CONTEXT.md` & `planning.md`, Python extractor + `curated-seed.json` + pack pipeline, `ItemRegistry` (Faceland PDC), `StorageProvider` / `StorageDialect` / `AccountDao` / `SqliteAccountDao`, `AccountService` (`long` Xu/Glory + `ConcurrentHashMap`), `ZoneCalculator`, `EmbeddedJdaBot` dry-run, `/frontier debug`. | `./gradlew clean test` & `./gradlew build` green; 0 `java.sql.*` in `economy/`; GPT-Luna audit pass. |
-| **M1** | **Vertical Slice Prototype:** `ZoneManager` + BossBar HUD, `FrontierFinalDeathEvent` + `DeathPenalty`, `VanillaNerfs`, `TraitManager` (6 traits), Extraction loop (`RelicWeight`, `EscapeStone`, `DownedManager`, `RefineryGacha`), `VaultProvider` + `/orders` Escrow, and 1 D&D mob (*Kobold Trapmaster* or *Mimic*). | End-to-end extraction + `/orders` + mob telegraph verified on both Java & Bedrock. |
-| **M2** | **Full Internal Gameplay:** Social Hub (`FishingManager`, `CulinaryStation`, `WishingWell`, `CheerEmote`, `SecretContract`), Tavern Casino (`TaiXiuTable`, `XiDachGame`, `Coinflip`, `SafetyNet`), Combat (`WeaponUtility`, `AgonyManager`, all 5 D&D Entities, `TownBeacon`), `EventDirector` + `TerrainSnapshotRollback`, `SvcVoiceAggroHook`, live `EmbeddedJdaBot`. | Full gameplay loop playtested; `kill -9` Meteor rollback & `Xu` conservation verified. |
-| **M3** | **Clean-Room Swap, Hardening & DB Migration:** 100% clean-room `<35MB` CDN resource pack, Stranger Onboarding at Green Hub Dock, `SafetyNet`/Contract alt-farm hardening, Green Land Claim + CoreProtect + GrimAC tuning, `MariaDB` / `PostgreSQL` `StorageProvider` & DAO implementation. | Zero third-party modpack assets remaining; MariaDB/PostgreSQL integration tests green; blind stranger playtest pass. |
+| **M0** | **Foundation, Data Pipeline & DAO Architecture:** `PROJECT_BRIEF.md`, aligned `CONTEXT.md` & `planning.md`, Python extractor + `curated-seed.json` + pack pipeline, `ItemRegistry` (Faceland PDC), `StorageProvider` / `StorageDialect` / `AccountDao` / `SqliteAccountDao`, `AccountService` (`long` Xu/Glory + `ConcurrentHashMap`), `ZoneCalculator`, `EmbeddedJdaBot` dry-run, `/frontier debug`. | `./gradlew clean test` & `./gradlew build` green; 0 `java.sql.*` in `economy/`; GPT-Luna audit pass. `[x] APPROVED` |
+| **M0.5** | **Local Crossplay Harness, Vietnamese Localization & Pack Builder:** `src/main/resources/messages_vi.yml`, `com.frontier.core.config.MessageService` (MiniMessage UTF-8), `tools/pack-builder/build_pack.py` (PNG compression, `< 35MB` cap, outputs `frontier-pack.zip` + SHA-1), `infra/local-server/` (Paper 1.21.4 + Geyser + Floodgate + ViaVersion + GrimAC + SimpleVoiceChat + MythicMobs Free + Datapack Dungeons and Taverns; `.gitignore` `.jar` & `world/`). | Local server boots; Java PC + Bedrock Mobile join same map, download 31-item pack `< 35MB`, `/frontier debug item` renders icons on both devices. |
+| **M1 (M1.1–M1.4)** | **Vertical Slice Prototype:** `M1.1` (`zone/`: `ZoneManager`, `ZoneCalculator`, `FrontierFinalDeathEvent`, `DeathPenalty`, `VanillaNerfs`), `M1.2` (`trait/`: `TraitType`, `TraitDao`, `SqliteTraitDao`, `TraitManager`, Chest GUI `<= 54` slots + Floodgate Form), `M1.3` (`extraction/`: `RelicWeightManager`, `EscapeStoneHandler`, `DownedManager`, `RefineryGacha`), `M1.4` (`economy/`, `combat/`, `infra/mythicmobs/`: `VaultProvider`, `OrderDao`, `OrderBoard` `/orders` Escrow, prototype *Kobold Trapmaster* or *Mimic* `dnd_mimic_trap`). | 15-min hunt on Java PC + Bedrock Mobile; Downed/Revive, Escape Stone, Refinery Gacha, `/orders` verified with 0 UI breaks, 0 packet lag, 0 `Xu` dupe. |
+| **M2 (M2.1–M2.3)** | **Full Internal Gameplay:** `M2.1` (`social/`: `FishingManager`, `CulinaryStation`, `WishingWell`, `CheerEmote`, `SecretContractManager`), `M2.2` (`economy/`, `casino/`: `BlackMarketAuction`, `ReforgeStation`, `TaiXiuTable`, `XiDachGame`, `CoinflipManager`, `SafetyNet`), `M2.3` (`combat/`, `director/`, `voice/`, `discord/`: `WeaponUtility`, 4 D&D entities including `Gelatinous Cube` `dnd_engulf`, `Beholder` `Antimagic Cone`, `Lich & Phylactery`, `AgonyManager`, `TownBeacon`, `EventDirector`, `MeteorSpawner`, `TerrainSnapshotRollback` `recoverPendingSnapshots()`, `SvcVoiceAggroHook`, live `EmbeddedJdaBot`). | 2-week Season 0 (10–20 players, de-OP'd Admins); Sink/Faucet `0.75–0.95` + Monte Carlo; `kill -9` Meteor & Auction with 0 `Xu` loss & 0 terrain scars. |
+| **M3** | **Clean-Room Swap, Hardening & DB Migration:** 100% clean-room `<35MB` CDN resource pack (Cloudflare R2 + Geyser mapping), Stranger Onboarding at Green Hub Dock (Compass + starter quest), `SafetyNet`/`SecretContractManager` playtime & IP rate-limit locks, Green Land Claim + CoreProtect + GrimAC tuning, `MariaDbStorageProvider` / `PostgresStorageProvider` implementing M0 DAO interfaces. | Zero third-party modpack assets remaining; MariaDB/PostgreSQL integration tests green; blind stranger playtest & Red-Team pass. |
 | **M4** | **Commercial Integration:** Public Web Store, `StoreBridge` idempotent webhook + UUID ledger + chargeback revocation, `Cosmetic Wardrobe` (Java GUI + Bedrock Floodgate Form), Season Pass, Velocity Proxy & LiveOps Dashboard. | Idempotent webhook, rename survival, and chargeback revocation verified; EULA audit pass. |
 | **M5** | **Stress Test, Open Beta & Season 1 Launch:** Load/concurrency stress testing, economy sink/faucet telemetry tuning, Open Beta soak, Season 1 commercial launch. | All 5 Quality & Testing Axes green under load. |
+
+---
+
+## 3A. Target Module & Package Tree (`M0.5` → `M3`)
+
+```text
+frontier-core/
+├── infra/
+│   ├── local-server/                # (M0.5) Paper 1.21.4 + Geyser + Floodgate + ViaVersion + GrimAC + SVC + MythicMobs Free + Datapack (.gitignore .jar & world/)
+│   └── mythicmobs/                  # (M1.4+) Mob configs (dnd_mimic_trap, dnd_engulf, Beholder, Lich)
+├── tools/
+│   ├── extractor/                   # (M0) Read-only modpack audit -> raw-audit.json, curated-seed.json
+│   └── pack-builder/
+│       └── build_pack.py            # (M0.5) PNG compression, <35MB cap, frontier-pack.zip + SHA-1
+├── src/main/resources/
+│   ├── config.yml
+│   ├── messages_vi.yml              # (M0.5) Vietnamese MiniMessage localization
+│   └── data/curated-seed.json       # (M0) 31 curated items + 28 contracts
+└── src/main/java/com/frontier/core/
+    ├── config/                      # FrontierConfig, EnvLoader, MessageService (M0.5)
+    ├── persistence/                 # (M0) StorageDialect, StorageProvider, SqliteStorageProvider, StorageFactory, AccountDao, SqliteAccountDao
+    │   └── dialect/                 # (M3) MariaDbStorageProvider, PostgresStorageProvider
+    ├── item/                        # (M0) ItemRegistry, CuratedSeed, FrontierItem, ContractEntry
+    ├── zone/                        # (M0/M1.1) ZoneCalculator, ZoneManager, FrontierFinalDeathEvent, DeathPenalty, VanillaNerfs
+    ├── trait/                       # (M1.2) TraitType, TraitDao, SqliteTraitDao, TraitManager (Chest GUI <=54 + Floodgate Form)
+    ├── extraction/                  # (M1.3) RelicWeightManager, EscapeStoneHandler, DownedManager, RefineryGacha
+    ├── economy/                     # (M0/M1.4/M2.2) AccountService, AccountLedger, PlayerAccount, VaultProvider, OrderDao, OrderBoard, BlackMarketAuction, ReforgeStation
+    ├── social/                      # (M2.1) FishingManager, CulinaryStation, WishingWell, CheerEmote, SecretContractManager
+    ├── casino/                      # (M2.2) TaiXiuTable, XiDachGame, CoinflipManager, SafetyNet
+    ├── combat/                      # (M1.4/M2.3) WeaponUtility, AgonyManager, D&D Custom Mechanics
+    ├── director/                    # (M2.3) TownBeacon, EventDirector, MeteorSpawner, TerrainSnapshotRollback
+    ├── voice/                       # (M2.3) SvcVoiceAggroHook
+    └── discord/                     # (M0/M2.3) EmbeddedJdaBot (Dry-Run -> Live)
+```
 
 ---
 

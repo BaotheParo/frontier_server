@@ -18,10 +18,11 @@ import org.bukkit.inventory.ItemStack;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 /**
- * Debug entrypoint (/frontier debug <seed|item|account|discord>) for < 60s verification.
+ * Debug entrypoint (/frontier debug <seed|item|account|discord|msg|reload>) for < 60s verification.
  */
 public final class FrontierDebugCommand implements CommandExecutor, TabCompleter {
 
@@ -34,7 +35,7 @@ public final class FrontierDebugCommand implements CommandExecutor, TabCompleter
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (args.length < 2 || !args[0].equalsIgnoreCase("debug")) {
-            sender.sendMessage(Component.text("Usage: /frontier debug <seed|item|account|discord>", NamedTextColor.YELLOW));
+            sender.sendMessage(Component.text("Usage: /frontier debug <seed|item|account|discord|msg|reload>", NamedTextColor.YELLOW));
             return true;
         }
 
@@ -44,7 +45,10 @@ public final class FrontierDebugCommand implements CommandExecutor, TabCompleter
             case "item" -> handleItem(sender, args);
             case "account" -> handleAccount(sender, args);
             case "discord" -> handleDiscord(sender);
-            default -> sender.sendMessage(Component.text("Unknown debug subcommand: " + sub, NamedTextColor.RED));
+            case "msg" -> handleMsg(sender, args);
+            case "reload" -> handleReload(sender);
+            default -> sender.sendMessage(plugin.getMessageService().render(
+                    "system.unknown_subcommand", Map.of("subcommand", sub)));
         }
         return true;
     }
@@ -124,18 +128,42 @@ public final class FrontierDebugCommand implements CommandExecutor, TabCompleter
         ));
     }
 
+    private void handleMsg(CommandSender sender, String[] args) {
+        if (args.length < 3) {
+            sender.sendMessage(plugin.getMessageService().render("system.debug_msg_usage"));
+            return;
+        }
+        sender.sendMessage(plugin.getMessageService().render(args[2]));
+    }
+
+    private void handleReload(CommandSender sender) {
+        plugin.reloadConfig();
+        plugin.getMessageService().reload();
+        sender.sendMessage(plugin.getMessageService().render(
+                "system.reload_success",
+                Map.of("count", String.valueOf(plugin.getMessageService().keyCount()))
+        ));
+    }
+
     @Override
     public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
         List<String> out = new ArrayList<>();
         if (args.length == 1) {
             out.add("debug");
         } else if (args.length == 2 && args[0].equalsIgnoreCase("debug")) {
-            out.addAll(List.of("seed", "item", "account", "discord"));
+            out.addAll(List.of("seed", "item", "account", "discord", "msg", "reload"));
         } else if (args.length == 3 && args[0].equalsIgnoreCase("debug") && args[1].equalsIgnoreCase("item")) {
             String prefix = args[2].toLowerCase();
             for (FrontierItem item : plugin.getItemRegistry().getAllItems()) {
                 if (item.id().startsWith(prefix)) {
                     out.add(item.id());
+                }
+            }
+        } else if (args.length == 3 && args[0].equalsIgnoreCase("debug") && args[1].equalsIgnoreCase("msg")) {
+            String prefix = args[2].toLowerCase();
+            for (String key : plugin.getMessageService().keys()) {
+                if (key.startsWith(prefix)) {
+                    out.add(key);
                 }
             }
         }

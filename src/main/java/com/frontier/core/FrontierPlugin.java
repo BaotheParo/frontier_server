@@ -4,6 +4,7 @@ import com.frontier.core.command.FrontierDebugCommand;
 import com.frontier.core.compat.SoftDepends;
 import com.frontier.core.config.EnvLoader;
 import com.frontier.core.config.FrontierConfig;
+import com.frontier.core.config.MessageService;
 import com.frontier.core.discord.EmbeddedJdaBot;
 import com.frontier.core.economy.AccountService;
 import com.frontier.core.item.ItemRegistry;
@@ -31,6 +32,7 @@ import java.util.logging.Level;
 public final class FrontierPlugin extends JavaPlugin implements Listener {
 
     private FrontierConfig frontierConfig;
+    private MessageService messageService;
     private SoftDepends softDepends;
     private StorageProvider storageProvider;
     private AccountDao accountDao;
@@ -45,6 +47,7 @@ public final class FrontierPlugin extends JavaPlugin implements Listener {
         Path dataDir = getDataFolder().toPath();
         EnvLoader envLoader = new EnvLoader(dataDir.resolve(".env"), getLogger());
         this.frontierConfig = FrontierConfig.load(getConfig(), envLoader);
+        this.messageService = new MessageService(this);
         this.softDepends = new SoftDepends();
 
         try {
@@ -138,6 +141,10 @@ public final class FrontierPlugin extends JavaPlugin implements Listener {
 
     public FrontierConfig getFrontierConfig() {
         return frontierConfig;
+    }
+
+    public MessageService getMessageService() {
+        return messageService;
     }
 
     public SoftDepends getSoftDepends() {

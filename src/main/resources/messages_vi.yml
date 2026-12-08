@@ -1,0 +1,39 @@
+# THE FRONTIER SMP — Vietnamese MiniMessage Localization (UTF-8)
+prefix: "<gold>[Frontier]</gold> "
+
+system:
+  reload_success: "<green>Đã tải lại cấu hình ngôn ngữ <white>messages_vi.yml</white> (<aqua><count></aqua> khóa).</green>"
+  unknown_subcommand: "<red>Lệnh debug không hợp lệ: <white><subcommand></white>.</red>"
+  player_only: "<red>Chỉ người chơi mới có thể dùng lệnh này.</red>"
+  no_permission: "<red>Bạn không có quyền sử dụng lệnh này.</red>"
+  debug_msg_usage: "<yellow>Cách dùng: /frontier debug msg <key></yellow>"
+
+debug:
+  seed_loaded: "<green>Curated Seed đã nạp: <white><items></white> vật phẩm, <white><contracts></white> hợp đồng. SoftDepends: <gray><softdepends></gray></green>"
+  item_granted: "<aqua>Đã cấp <white><item></white> (id=<yellow><id></yellow>, weight=<white><weight></white>, cmd=<white><cmd></white>).</aqua>"
+  item_unknown: "<red>Không tìm thấy vật phẩm <white><id></white> trong ItemRegistry.</red>"
+  account_balance: "<gold><player></gold> <gray>|</gray> Xu: <yellow><xu></yellow> <gray>|</gray> Glory: <aqua><glory></aqua>"
+  discord_ping: "<green>Chế độ Discord Bot: <white><mode></white> (đã gửi/ghi log ping).</green>"
+
+zone:
+  entered_green: "<green>Bạn đã tiến vào <bold>Vòng Xanh</bold> — Khu vực an toàn (0–350m).</green>"
+  entered_yellow: "<yellow>Bạn đã tiến vào <bold>Vòng Vàng</bold> — Vùng hoang dã (350–900m). Rớt Relic khi chết!</yellow>"
+  entered_red: "<red>Bạn đã tiến vào <bold>Vòng Đỏ</bold> — Vành đai biên giới (900–1600m). Cẩn thận Voice-Aggro!</red>"
+  teleport_locked_relic: "<red>Không thể dịch chuyển khi đang mang <white>Relic chưa giám định</white>!</red>"
+
+economy:
+  insufficient_xu: "<red>Bạn không đủ <yellow>Xu</yellow> (cần <white><required></white>, hiện có <white><balance></white>).</red>"
+  xu_deposited: "<green>+<yellow><amount> Xu</yellow> đã được cộng vào tài khoản.</green>"
+  xu_withdrawn: "<gold>-<yellow><amount> Xu</yellow> đã được trừ khỏi tài khoản.</gold>"
+  glory_added: "<aqua>+<white><amount> Glory</white> điểm danh vọng.</aqua>"
+
+trait:
+  changed: "<green>Đã kích hoạt Trait <bold><trait></bold> (hồi chiêu 7 ngày).</green>"
+  cooldown_active: "<red>Bạn cần chờ thêm <white><days></white> ngày nữa mới có thể đổi Trait miễn phí.</red>"
+  early_reset_paid: "<gold>Đã trả <yellow><cost> Xu</yellow> để đặt lại thời gian chờ Trait.</gold>"
+
+extraction:
+  downed: "<red>Bạn đang bị <bold>Gục Ngã</bold> (<white><seconds>s</white>)! Đồng đội có thể giữ chuột phải 5s để cứu.</red>"
+  revived: "<green>Bạn đã được <white><reviver></white> cứu sống!</green>"
+  escape_stone_started: "<aqua>Đang kích hoạt <bold>Đá Thoát Hiểm</bold> (3.0s) — đứng yên, trúng đòn sẽ hủy!</aqua>"
+  escape_stone_cancelled: "<red>Đá Thoát Hiểm đã bị hủy!</red>"

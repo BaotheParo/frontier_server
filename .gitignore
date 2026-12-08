@@ -4,6 +4,10 @@ build/
 *.db
 *.db-wal
 *.db-shm
+*.jar
+world*/
+logs/
+infra/local-server/runtime/
 tools/extractor/output/
 tools/pack-builder/frontier-pack.zip
 !.gitkeep

@@ -1,0 +1,16 @@
+# Paper 1.21.4 Local Crossplay Server Properties Template
+server-port=25565
+motd=THE FRONTIER SMP [Local Crossplay Harness]
+online-mode=true
+# Set enforce-secure-profile=false when testing Geyser/Floodgate Bedrock crossplay if required by proxy/client
+enforce-secure-profile=false
+max-players=20
+view-distance=10
+simulation-distance=8
+spawn-protection=0
+
+# Resource Pack (populate from build/resourcepack/frontier-pack.zip + frontier-pack.sha1)
+resource-pack=
+resource-pack-sha1=
+require-resource-pack=false
+resource-pack-prompt=THE FRONTIER SMP Resource Pack (<35MB)

@@ -1,0 +1,59 @@
+{
+  "target_mc_version": "1.21.4",
+  "server_core": {
+    "name": "PaperMC",
+    "version": "1.21.4",
+    "url": "https://papermc.io/downloads/paper"
+  },
+  "plugins": [
+    {
+      "name": "Geyser-Spigot",
+      "role": "Bedrock crossplay bridge",
+      "required": true,
+      "url": "https://geysermc.org/download"
+    },
+    {
+      "name": "Floodgate",
+      "role": "Bedrock authentication & Form API (prefix '.')",
+      "required": true,
+      "url": "https://geysermc.org/download#floodgate"
+    },
+    {
+      "name": "ViaVersion",
+      "role": "Multi-version protocol compatibility",
+      "required": true,
+      "url": "https://hangar.papermc.io/ViaVersion/ViaVersion"
+    },
+    {
+      "name": "GrimAC",
+      "role": "Movement/combat anti-cheat (Bedrock-exempt via Floodgate)",
+      "required": true,
+      "url": "https://hangar.papermc.io/GrimAnticheat/GrimAC"
+    },
+    {
+      "name": "Simple Voice Chat",
+      "role": "3D proximity voice chat (2.6.0+)",
+      "required": false,
+      "url": "https://modrinth.com/plugin/simple-voice-chat"
+    },
+    {
+      "name": "SimpleVoice-Geyser",
+      "role": "HTTPS web voice client for Bedrock players",
+      "required": false,
+      "url": "https://github.com/MCXboxBroadcast/SimpleVoice-Geyser"
+    },
+    {
+      "name": "MythicMobs",
+      "role": "Custom D&D entity skills & telegraphs (Free v5.14+)",
+      "required": false,
+      "url": "https://www.mythiccraft.io/"
+    }
+  ],
+  "datapacks": [
+    {
+      "name": "Dungeons and Taverns",
+      "role": "Vanilla-compatible dungeon structures (pack_format 1.21.4)",
+      "url": "https://modrinth.com/datapack/dungeons-and-taverns"
+    }
+  ]
+}
